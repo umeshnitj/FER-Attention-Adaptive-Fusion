@@ -1,3 +1,5 @@
+[![Repository checks](https://github.com/umeshnitj/FER-Attention-Adaptive-Fusion/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/umeshnitj/FER-Attention-Adaptive-Fusion/actions/workflows/ci.yml)
+
 # Adaptive Multi-Backbone Facial Emotion Recognition Using Attention-Guided Feature Fusion and RBF-SVM
 
 This repository contains the source code and experimental implementation of an adaptive multi-backbone facial emotion recognition framework using attention-guided feature fusion, PCA-based dimensionality reduction, and an RBF-SVM classifier.
