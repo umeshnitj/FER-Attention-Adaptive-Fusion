@@ -1,0 +1,9 @@
+# Core Python dependencies for the FER+ repository.
+# PyTorch and torchvision are installed separately because the correct wheel
+# depends on the user's OS, Python version, and CPU/CUDA configuration.
+numpy
+pandas
+Pillow
+scikit-learn
+joblib
+pytest
