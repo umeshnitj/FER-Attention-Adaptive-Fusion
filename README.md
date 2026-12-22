@@ -151,3 +151,11 @@ Citation information will be updated after the associated manuscript is finalize
 ## 11. Repository Status
 
 This repository is maintained for research transparency and reproducibility. The source-code package and its experimental workflows are undergoing verification. Additional verified environment specifications and execution instructions will be incorporated as the reproducibility audit progresses.
+
+## 12. Detailed Reproducibility Workflow
+
+The step-by-step execution order, PowerShell and Linux commands, expected input/output layout, three-seed A1–A4 workflow, common-dimensional PCA + RBF-SVM evaluation, and verification limitations are documented in:
+
+- [FER+ Reproducibility Workflow](docs/REPRODUCIBILITY_WORKFLOW.md)
+
+This guide documents the intended script workflow. It does not claim that a fresh end-to-end reproduction or all historical manuscript metrics have been independently verified.
