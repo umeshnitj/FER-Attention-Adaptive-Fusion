@@ -91,9 +91,15 @@ FER-Attention-Adaptive-Fusion/
 
 ## 5. Software Environment
 
-The implementation uses Python and deep learning and machine learning libraries.
+Use Python 3.10 or newer. Install the core dependencies from the repository root:
 
-Exact dependency versions and hardware/software compatibility requirements are subject to environment verification. Users should consult the repository's verified environment specifications before attempting full reproduction.
+```bash
+python -m pip install -r requirements.txt
+```
+
+PyTorch and torchvision must be installed separately using the [official PyTorch installation selector](https://pytorch.org/get-started/locally/) to match the operating system and CPU/CUDA configuration.
+
+The core requirements file is an unpinned installation starting point, not a fully locked environment. Exact dependency and hardware/software versions must be recorded for each reported run. See the [Reproducibility Workflow](docs/REPRODUCIBILITY_WORKFLOW.md#2-python-environment) for details.
 
 ## 6. Reproducibility Guidelines
 
