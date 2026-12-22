@@ -3,6 +3,8 @@ from __future__ import annotations
 import os
 import tempfile
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from fer_paths import get_repo_root, get_data_root, get_feature_dir, get_results_dir
 
 
