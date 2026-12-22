@@ -80,6 +80,12 @@ def check_run(data_root: Path, seed: int, variant: str) -> dict:
     assert selection["test_used_for_selection"] is False, (run_dir, "selection flag")
     assert selection["selection_metric"] == "validation_macro_f1"
 
+    if len(grid) != 8:
+        raise AssertionError(f"{run_dir}: expected 8 validation configurations, found {len(grid)}")
+    configuration_indices = [item["configuration_index"] for item in grid]
+    if len(set(configuration_indices)) != len(configuration_indices):
+        raise AssertionError(f"{run_dir}: duplicate validation configuration indices")
+
     best = final["best_configuration"]
     assert best == selection["best_configuration"], (run_dir, "best config mismatch")
     best_grid = max(grid, key=lambda item: item["validation_macro_f1"])
@@ -95,7 +101,16 @@ def check_run(data_root: Path, seed: int, variant: str) -> dict:
     )
     if pred.ndim != 2 or pred.shape[1] != 2:
         raise AssertionError(f"{run_dir}: malformed test_predictions.csv")
+    if pred.shape[0] != 3285:
+        raise AssertionError(
+            f"{run_dir}: expected 3285 held-out test predictions, found {pred.shape[0]}"
+        )
     y_true, y_pred = pred[:, 0], pred[:, 1]
+    if not (
+        np.all((0 <= y_true) & (y_true < 8))
+        and np.all((0 <= y_pred) & (y_pred < 8))
+    ):
+        raise AssertionError(f"{run_dir}: predictions contain labels outside 0..7")
     cm_saved = np.genfromtxt(
         run_dir / "test_confusion_matrix.csv", delimiter=",", skip_header=1, dtype=int
     )
