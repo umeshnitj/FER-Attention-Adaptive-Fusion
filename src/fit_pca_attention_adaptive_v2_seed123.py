@@ -22,15 +22,27 @@ OUTPUT_FOLDER = f"pca_attention_adaptive_fusion_v2_seed{SEED}"
 EXPECTED_SPLIT_SIZES = {"train": 26040, "validation": 3316, "test": 3285}
 
 
-from fer_paths import get_repo_root, get_data_root
+from fer_paths import get_repo_root
 
 
 def project_root() -> Path:
     return get_repo_root(__file__)
 
 
-def data_root() -> Path:
-    return get_data_root(__file__)
+def data_root(root: Path | None = None) -> Path:
+    """Resolve FER+ data directory.
+
+    Priority:
+      1. FER_DATA_DIR environment variable
+      2. <project-root>/datasets/FERPlus
+    """
+    explicit = os.environ.get("FER_DATA_DIR", "").strip()
+
+    if explicit:
+        return Path(explicit).expanduser().resolve()
+
+    repo_root = root if root is not None else project_root()
+    return repo_root.expanduser().resolve() / "datasets" / "FERPlus"
 
 
 def parse_args():
@@ -50,7 +62,7 @@ def resolve_input(root: Path, explicit: Path | None) -> Path:
         candidates = [explicit.expanduser().resolve()]
     else:
         candidates = [
-            data_root() / "features" / FEATURE_FOLDER,
+            data_root(root) / "features" / FEATURE_FOLDER,
         ]
         candidates = [p.resolve() for p in candidates]
     required = ("train_fused.pt", "validation_fused.pt", "test_fused.pt")
@@ -117,7 +129,7 @@ def main():
     args = parse_args()
     root = args.project_root.expanduser().resolve()
     input_dir = resolve_input(root, args.input_dir)
-    default_output = data_root() / "features" / OUTPUT_FOLDER
+    default_output = data_root(root) / "features" / OUTPUT_FOLDER
     output_dir = (args.output_dir.expanduser().resolve() if args.output_dir else default_output.resolve())
 
     if output_dir.exists() and any(output_dir.iterdir()) and not args.overwrite:
