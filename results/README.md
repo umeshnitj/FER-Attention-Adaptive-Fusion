@@ -1,10 +1,10 @@
 # Experimental Results
 
-This directory is reserved for documenting verified experimental results and summary metrics from the FER+ facial emotion recognition framework.
+This directory documents experimental result summaries and their verification status for the FER+ facial emotion recognition framework.
 
 ## Current Status
 
-No experimental result files, metric summaries, or evaluation reports are currently included in this directory.
+A PCA-141 per-seed metrics CSV is included as a transcription of previously inspected local summaries. Raw per-run JSON files, test predictions, confusion matrices, fitted PCA objects, and classifier artifacts are not included in this repository.
 
 The repository's experimental source code is maintained in the `src/` directory.
 
@@ -12,8 +12,9 @@ The repository's experimental source code is maintained in the `src/` directory.
 
 The following software-level checks have been completed:
 
-- Python syntax compilation for all 20 source files.
-- Path regression testing, with all 3 tests passing.
+- Python syntax compilation for all 22 source files.
+- Path regression testing and PCA-141 audit-helper unit tests, with all 6 tests passing in GitHub Actions.
+- GitHub Actions dependency installation, source compilation, and test execution completed successfully.
 - Repository and dataset path configuration corrections.
 
 These checks validate basic source-code syntax and path resolution. They do not establish successful execution of the complete experimental workflows.
@@ -48,7 +49,7 @@ Any future result documentation should identify:
 - Relevant source script.
 - Verification status and reproducibility limitations.
 
-**Note:** This directory currently contains documentation only. It should not be interpreted as evidence that all reported experimental results have been independently reproduced.
+**Note:** This directory contains a metrics CSV and documentation, but not the raw per-run experimental artifacts. It should not be interpreted as evidence that all reported experimental results have been independently reproduced.
 
 ## Audited PCA-141 Matched Ablation Metrics
 
