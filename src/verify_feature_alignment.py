@@ -4,8 +4,10 @@ import numpy as np
 import pandas as pd
 import torch
 
-BASE = Path(__file__).resolve().parent
-FEATURES = BASE / "features"
+from fer_paths import get_data_root, get_feature_dir
+
+DATA_ROOT = get_data_root(__file__)
+FEATURES = get_feature_dir(__file__)
 MODELS = {"resnet50": 2048, "vgg16": 4096, "inception_v3": 2048}
 SPLIT_COUNTS = {"train": 26040, "validation": 3316, "test": 3285}
 REQUIRED_METADATA_COLUMNS = {"image_name", "label"}
@@ -98,7 +100,7 @@ def main():
                     all_ok = fail(f"{split}: {label} ordering mismatch: resnet50 vs {model}") and all_ok
             print(f"Alignment resnet50 vs {model}: " + ("PASS" if all(np.array_equal(reference[k], current[k]) for k in ("indices", "labels", "names")) else "FAIL"))
 
-        frozen_csv = BASE / f"{split}_metadata.csv"
+        frozen_csv = DATA_ROOT / f"{split}_metadata.csv"
         if not frozen_csv.is_file():
             all_ok = fail(f"Missing frozen split metadata: {frozen_csv}") and all_ok
             continue

@@ -22,9 +22,15 @@ OUTPUT_FOLDER = f"pca_attention_adaptive_fusion_v2_seed{SEED}"
 EXPECTED_SPLIT_SIZES = {"train": 26040, "validation": 3316, "test": 3285}
 
 
+from fer_paths import get_repo_root, get_data_root
+
+
 def project_root() -> Path:
-    here = Path(__file__).resolve().parent
-    return here.parent if here.name.lower() == "src" else here
+    return get_repo_root(__file__)
+
+
+def data_root() -> Path:
+    return get_data_root(__file__)
 
 
 def parse_args():
@@ -44,8 +50,7 @@ def resolve_input(root: Path, explicit: Path | None) -> Path:
         candidates = [explicit.expanduser().resolve()]
     else:
         candidates = [
-            root / "features" / FEATURE_FOLDER,
-            root / "datasets" / "FERPlus" / "features" / FEATURE_FOLDER,
+            data_root() / "features" / FEATURE_FOLDER,
         ]
         candidates = [p.resolve() for p in candidates]
     required = ("train_fused.pt", "validation_fused.pt", "test_fused.pt")
@@ -112,7 +117,7 @@ def main():
     args = parse_args()
     root = args.project_root.expanduser().resolve()
     input_dir = resolve_input(root, args.input_dir)
-    default_output = root / "datasets" / "FERPlus" / "features" / OUTPUT_FOLDER
+    default_output = data_root() / "features" / OUTPUT_FOLDER
     output_dir = (args.output_dir.expanduser().resolve() if args.output_dir else default_output.resolve())
 
     if output_dir.exists() and any(output_dir.iterdir()) and not args.overwrite:

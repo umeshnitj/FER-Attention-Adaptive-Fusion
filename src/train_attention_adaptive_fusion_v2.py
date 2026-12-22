@@ -13,21 +13,11 @@ from torch.utils.data import Dataset, DataLoader
 # ============================================================
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+from fer_paths import get_repo_root, get_data_root, get_feature_dir
 
-# The script may live in the repository root or in src/. Allow an explicit
-# project root, otherwise detect the root from the expected feature directory.
-PROJECT_ROOT = os.environ.get("FER_PROJECT_ROOT", "").strip()
-if PROJECT_ROOT:
-    BASE_DIR = os.path.abspath(os.path.expanduser(PROJECT_ROOT))
-else:
-    candidates = [SCRIPT_DIR, os.path.dirname(SCRIPT_DIR)]
-    BASE_DIR = next(
-        (candidate for candidate in candidates
-         if os.path.isdir(os.path.join(candidate, "features"))),
-        SCRIPT_DIR
-    )
-
-FEATURE_DIR = os.path.join(BASE_DIR, "features")
+REPO_ROOT = str(get_repo_root(__file__))
+BASE_DIR = str(get_data_root(__file__))
+FEATURE_DIR = str(get_feature_dir(__file__))
 
 SEED = int(os.environ.get("FER_SEED", "42"))
 

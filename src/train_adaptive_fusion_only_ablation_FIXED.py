@@ -14,12 +14,11 @@ from torch.utils.data import TensorDataset, DataLoader
 # Adaptive Fusion retained
 # ============================================================
 
-# Repository layout: this script lives in <repo>/src; FER+ data remain external.
-REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE_DIR = os.environ.get("FER_DATA_DIR", os.path.join(REPO_ROOT, "datasets", "FERPlus"))
-BASE_DIR = os.path.abspath(BASE_DIR)
-
-FEATURE_DIR = os.path.join(BASE_DIR, "features")
+# Repository code and FER+ data are resolved independently.
+from fer_paths import get_repo_root, get_data_root, get_feature_dir, get_results_dir
+REPO_ROOT = str(get_repo_root(__file__))
+BASE_DIR = str(get_data_root(__file__))
+FEATURE_DIR = str(get_feature_dir(__file__))
 
 OUTPUT_DIR = os.path.join(
     FEATURE_DIR,
@@ -27,7 +26,7 @@ OUTPUT_DIR = os.path.join(
 )
 
 RESULTS_DIR = os.path.join(
-    REPO_ROOT, "results", "adaptive_fusion_only_ablation_aligned"
+    str(get_results_dir(__file__)), "adaptive_fusion_only_ablation_aligned"
 )
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)

@@ -34,13 +34,15 @@ GAMMA_VALUES = ["scale", 0.001]
 CLASS_WEIGHTS = [None, "balanced"]
 
 
+from fer_paths import get_repo_root, get_data_root
+
+
 def project_root() -> Path:
-    here = Path(__file__).resolve().parent
-    return here.parent if here.name.lower() == "src" else here
+    return get_repo_root(__file__)
 
 
 ROOT = project_root()
-FERPLUS_DIR = ROOT / "datasets" / "FERPlus"
+FERPLUS_DIR = get_data_root(__file__)
 PCA_DIR = FERPLUS_DIR / "features" / f"pca_attention_adaptive_fusion_v2_seed{FEATURE_SEED}"
 RESULT_DIR = FERPLUS_DIR / "results" / f"rbf_svm_attention_adaptive_v2_seed{FEATURE_SEED}"
 

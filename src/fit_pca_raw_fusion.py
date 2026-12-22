@@ -7,11 +7,12 @@ import numpy as np
 import torch
 from sklearn.decomposition import PCA
 
-# Supports execution from either the repository root or src/.
-SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = SCRIPT_DIR.parent if SCRIPT_DIR.name.lower() == "src" else SCRIPT_DIR
-FUSION_DIR = PROJECT_ROOT / "features" / "raw_fusion"
-PCA_DIR = PROJECT_ROOT / "features" / "pca_raw_fusion"
+from fer_paths import get_repo_root, get_feature_dir
+
+PROJECT_ROOT = get_repo_root(__file__)
+FEATURE_DIR = get_feature_dir(__file__)
+FUSION_DIR = FEATURE_DIR / "raw_fusion"
+PCA_DIR = FEATURE_DIR / "pca_raw_fusion"
 PCA_VARIANCE = 0.95
 EXPECTED = {"train": 26040, "validation": 3316, "test": 3285}
 EXPECTED_RAW_DIM = 8192

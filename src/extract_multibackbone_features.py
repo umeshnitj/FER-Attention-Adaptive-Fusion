@@ -23,18 +23,12 @@ from torchvision.models import (
 # CONFIG
 # ============================================================
 
-# Resolve the experiment root whether this script is stored at the repository
-# root or under src/. The data layout itself is not silently changed.
-SCRIPT_DIR = Path(__file__).resolve().parent
-if (SCRIPT_DIR / "generated").is_dir():
-    BASE = SCRIPT_DIR
-elif (SCRIPT_DIR.parent / "generated").is_dir() or SCRIPT_DIR.name.lower() == "src" or (SCRIPT_DIR.parent / "README.md").is_file() or (SCRIPT_DIR.parent / ".git").exists():
-    BASE = SCRIPT_DIR.parent
-else:
-    BASE = SCRIPT_DIR
+from fer_paths import get_repo_root, get_data_root, get_feature_dir
 
+REPO_ROOT = get_repo_root(__file__)
+BASE = get_data_root(__file__)
 GENERATED = BASE / "generated"
-OUTPUT = BASE / "features"
+OUTPUT = get_feature_dir(__file__)
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 

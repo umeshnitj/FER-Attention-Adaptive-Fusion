@@ -2,11 +2,13 @@ from pathlib import Path
 import sys
 import pandas as pd
 
-BASE = Path(__file__).resolve().parent
+from fer_paths import get_data_root
+
+DATA_ROOT = get_data_root(__file__)
 FILES = {
-    "train": BASE / "train_metadata.csv",
-    "validation": BASE / "validation_metadata.csv",
-    "test": BASE / "test_metadata.csv",
+    "train": DATA_ROOT / "train_metadata.csv",
+    "validation": DATA_ROOT / "validation_metadata.csv",
+    "test": DATA_ROOT / "test_metadata.csv",
 }
 EXPECTED_COUNTS = {"train": 26040, "validation": 3316, "test": 3285}
 

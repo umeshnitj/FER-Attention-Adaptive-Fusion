@@ -12,14 +12,13 @@ from torch.utils.data import Dataset, DataLoader
 # CONFIG
 # ============================================================
 
-# FER+ data are external to GitHub; set FER_DATA_DIR to the FERPlus directory.
+# FER+ data and experiment artifacts remain outside the Git repository.
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-REPO_ROOT = os.path.dirname(SCRIPT_DIR)
-DATA_DIR = os.path.abspath(os.environ.get(
-    "FER_DATA_DIR", os.path.join(REPO_ROOT, "datasets", "FERPlus")
-))
-FEATURE_DIR = os.path.join(DATA_DIR, "features")
-OUTPUT_DIR = os.path.join(REPO_ROOT, "results", "attention_only_ablation")
+from fer_paths import get_repo_root, get_data_root, get_feature_dir, get_results_dir
+REPO_ROOT = str(get_repo_root(__file__))
+DATA_DIR = str(get_data_root(__file__))
+FEATURE_DIR = str(get_feature_dir(__file__))
+OUTPUT_DIR = os.path.join(str(get_results_dir(__file__)), "attention_only_ablation")
 FUSED_DIR = os.path.join(FEATURE_DIR, "attention_only_ablation_aligned")
 
 EXPECTED_COUNTS = {"train": 26040, "validation": 3316, "test": 3285}

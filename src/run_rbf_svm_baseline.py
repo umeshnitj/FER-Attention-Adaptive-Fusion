@@ -25,20 +25,12 @@ from sklearn.metrics import (
 # ============================================================
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = SCRIPT_DIR.parent if SCRIPT_DIR.name.lower() == "src" else SCRIPT_DIR
+from fer_paths import get_repo_root, get_feature_dir, get_results_dir
+PROJECT_ROOT = get_repo_root(__file__)
 BASE_DIR = str(PROJECT_ROOT)
 
-PCA_DIR = os.path.join(
-    BASE_DIR,
-    "features",
-    "pca_raw_fusion"
-)
-
-RESULT_DIR = os.path.join(
-    BASE_DIR,
-    "results",
-    "rbf_svm_baseline"
-)
+PCA_DIR = str(get_feature_dir(__file__) / "pca_raw_fusion")
+RESULT_DIR = str(get_results_dir(__file__) / "rbf_svm_baseline")
 
 # Refuse to overwrite previous experiment artifacts.
 if os.path.exists(RESULT_DIR) and any(Path(RESULT_DIR).iterdir()):

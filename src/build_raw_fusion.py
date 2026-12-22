@@ -2,15 +2,11 @@
 from pathlib import Path
 import torch
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-if SCRIPT_DIR.name.lower() == "src":
-    PROJECT_ROOT = SCRIPT_DIR.parent
-elif (SCRIPT_DIR / "generated").is_dir() or (SCRIPT_DIR / ".git").exists() or (SCRIPT_DIR / "README.md").is_file():
-    PROJECT_ROOT = SCRIPT_DIR
-else:
-    PROJECT_ROOT = SCRIPT_DIR
+from fer_paths import get_repo_root, get_data_root, get_feature_dir
 
-FEATURE_DIR = PROJECT_ROOT / "features"
+PROJECT_ROOT = get_repo_root(__file__)
+DATA_ROOT = get_data_root(__file__)
+FEATURE_DIR = get_feature_dir(__file__)
 OUT_DIR = FEATURE_DIR / "raw_fusion"
 MODELS = ("resnet50", "vgg16", "inception_v3")
 SPLITS = {"train": 26040, "validation": 3316, "test": 3285}

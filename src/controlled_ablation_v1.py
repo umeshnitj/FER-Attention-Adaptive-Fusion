@@ -50,25 +50,12 @@ from sklearn.metrics import f1_score
 # CONFIG
 # ============================================================
 
-# This script is stored in the repository's src/ directory, while FER+ data
-# remain local under datasets/FERPlus/ and are not committed to GitHub.
-SCRIPT_DIR = Path(__file__).resolve().parent
-if SCRIPT_DIR.name.lower() == "src":
-    REPO_ROOT = SCRIPT_DIR.parent
-    DATA_ROOT = REPO_ROOT / "datasets" / "FERPlus"
-elif SCRIPT_DIR.name.lower() == "ferplus":
-    DATA_ROOT = SCRIPT_DIR
-    REPO_ROOT = SCRIPT_DIR.parent.parent
-elif (SCRIPT_DIR / "datasets" / "FERPlus").is_dir():
-    REPO_ROOT = SCRIPT_DIR
-    DATA_ROOT = REPO_ROOT / "datasets" / "FERPlus"
-else:
-    raise FileNotFoundError(
-        "Could not locate datasets/FERPlus. Place this script in src/ "
-        "or in the datasets/FERPlus directory."
-    )
+# Repository code and FER+ data are intentionally kept in separate roots.
+from fer_paths import get_repo_root, get_data_root, get_feature_dir
 
-FEATURE_DIR = DATA_ROOT / "features"
+REPO_ROOT = get_repo_root(__file__)
+DATA_ROOT = get_data_root(__file__)
+FEATURE_DIR = get_feature_dir(__file__)
 SEED = int(os.environ.get("FER_SEED", "42"))
 OUT_ROOT = FEATURE_DIR / f"controlled_ablation_seed{SEED}"
 

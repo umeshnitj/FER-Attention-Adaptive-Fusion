@@ -40,36 +40,9 @@ from sklearn.svm import SVC
 SEED = 2024
 
 
-def resolve_project_root(seed: int) -> Path:
-    script_dir = Path(__file__).resolve().parent
-    candidates = [
-        script_dir,
-        script_dir.parent,
-        script_dir.parent / "datasets" / "FERPlus",
-        Path.cwd(),
-        Path.cwd() / "datasets" / "FERPlus",
-    ]
-    seen = set()
-    for candidate in candidates:
-        candidate = candidate.resolve()
-        if candidate in seen:
-            continue
-        seen.add(candidate)
-        expected_features = candidate / "features" / f"controlled_ablation_matched_seed{seed}"
-        if expected_features.is_dir():
-            return candidate
-    checked = "\n".join(
-        str((candidate.resolve() / "features" / f"controlled_ablation_matched_seed{seed}"))
-        for candidate in candidates
-    )
-    raise FileNotFoundError(
-        "Could not locate the FERPlus project root. Expected matched-feature folder in one of:\n"
-        + checked
-        + "\nRun this script from the FERPlus project folder or keep its features/ directory beside it."
-    )
+from fer_paths import get_data_root
 
-
-BASE_DIR = resolve_project_root(SEED)
+BASE_DIR = get_data_root(__file__)
 FEATURE_ROOT = BASE_DIR / "features" / f"controlled_ablation_matched_seed{SEED}"
 OUTPUT_ROOT = BASE_DIR / "results" / f"controlled_ablation_common_pca_seed{SEED}"
 
