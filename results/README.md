@@ -57,3 +57,21 @@ The file [`pca141_three_seed_per_seed_metrics.csv`](pca141_three_seed_per_seed_m
 **Provenance and limitation:** These values were transcribed from the local result summaries inspected during the reproducibility audit. The corresponding raw result JSON files, prediction files, and confusion matrices are not currently committed in this repository. Therefore, this CSV is an audited transcription of existing local results, not an independently regenerated or independently verified reproduction. Do not use it to claim a clean end-to-end reproduction.
 
 The PCA dimension is fixed at 141 across variants; the retained explained-variance ratio is not identical across variants. The original raw-fusion baseline uses a different PCA dimension and is not part of this matched-dimensional A1–A4 table.
+
+## Source-artifact mapping for PCA–RBF-SVM runs
+
+Each seed-specific evaluation script writes a summary file:
+
+- `<FER_DATA_DIR>/results/controlled_ablation_common_pca_seed42/controlled_ablation_common_pca_summary.json`
+- `<FER_DATA_DIR>/results/controlled_ablation_common_pca_seed123/controlled_ablation_common_pca_summary.json`
+- `<FER_DATA_DIR>/results/controlled_ablation_common_pca_seed2024/controlled_ablation_common_pca_summary.json`
+
+For each variant and PCA dimension (64, 128, 141), the run directory is expected to contain:
+
+- `final_results.json` — selected validation configuration and held-out test metrics.
+- `best_validation_config.json` and `validation_grid.json` — validation-based model selection evidence.
+- `test_predictions.csv` and `test_confusion_matrix.csv` — held-out test prediction evidence.
+- `pca_transform.joblib` and `pca_features.npz` — fitted PCA transform and transformed split features.
+- `best_rbf_svm.joblib` — selected fitted classifier.
+
+These filenames are derived from the current evaluation scripts. The actual per-seed result directories and their raw artifacts have not yet been uploaded or independently checked from GitHub. Before claiming complete reproducibility, compare the committed summary CSV against all 36 `final_results.json` records for PCA dimension 141, and verify validation-selection fields and prediction/confusion-matrix consistency. Preserve the other PCA dimensions (64 and 128) as separate analyses; do not mix them into the PCA-141 aggregate.
