@@ -49,3 +49,11 @@ Any future result documentation should identify:
 - Verification status and reproducibility limitations.
 
 **Note:** This directory currently contains documentation only. It should not be interpreted as evidence that all reported experimental results have been independently reproduced.
+
+## Audited PCA-141 Matched Ablation Metrics
+
+The file [`pca141_three_seed_per_seed_metrics.csv`](pca141_three_seed_per_seed_metrics.csv) records the previously inspected local evaluation summaries for A1–A4 at the common PCA dimension of 141, across seeds 42, 123, and 2024. It includes test accuracy, test Macro-F1, test balanced accuracy, validation Macro-F1, and PCA explained variance for each seed/variant.
+
+**Provenance and limitation:** These values were transcribed from the local result summaries inspected during the reproducibility audit. The corresponding raw result JSON files, prediction files, and confusion matrices are not currently committed in this repository. Therefore, this CSV is an audited transcription of existing local results, not an independently regenerated or independently verified reproduction. Do not use it to claim a clean end-to-end reproduction.
+
+The PCA dimension is fixed at 141 across variants; the retained explained-variance ratio is not identical across variants. The original raw-fusion baseline uses a different PCA dimension and is not part of this matched-dimensional A1–A4 table.
