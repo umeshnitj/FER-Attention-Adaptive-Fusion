@@ -1,44 +1,151 @@
 # Adaptive Multi-Backbone Facial Emotion Recognition Using Attention-Guided Feature Fusion and RBF-SVM
 
-This repository contains the implementation of an adaptive multi-backbone facial emotion recognition framework using attention-guided feature fusion and an RBF-SVM classifier.
+This repository contains the source code and experimental implementation of an adaptive multi-backbone facial emotion recognition framework based on attention-guided feature fusion and an RBF-SVM classifier.
 
-## Project Overview
+The framework investigates deep feature representations extracted from multiple convolutional neural network (CNN) architectures and evaluates their effectiveness for facial expression recognition.
 
-The framework integrates deep features extracted from three CNN backbones:
+## 1. Project Overview
+
+The proposed framework integrates deep feature representations from three CNN backbones:
 
 - ResNet50
 - VGG16
 - InceptionV3
 
-The extracted representations are combined using feature fusion strategies and evaluated using PCA-based dimensionality reduction and an RBF-SVM classifier.
+The extracted representations are combined using feature fusion strategies. PCA-based dimensionality reduction is subsequently applied, followed by an RBF-SVM classifier for facial emotion classification.
 
-## Dataset
+The implementation is organized to support experimental evaluation, feature analysis, ablation studies, and reproducibility.
+
+## 2. Dataset
 
 The experiments use the FER+ facial expression recognition dataset.
 
-The dataset is not redistributed in this repository. Users must obtain the dataset from its original source and follow the dataset access and usage conditions.
+**Dataset availability:** The FER+ dataset is not included in this repository.
 
-## Experimental Configuration
+Users must obtain the dataset independently from its original source and comply with the applicable dataset access and usage conditions.
 
-- Feature dimension before PCA: 8192
-- PCA target explained variance: 95%
-- Raw-fusion PCA dimension: 686
-- Classifier: RBF-SVM
-- Hyperparameter selection: Validation Macro-F1
-- PCA fitting: Training data only
+### Local Dataset Configuration
 
-## Reproducibility
+The dataset location is configured through the `FER_DATA_DIR` environment variable.
 
-Implementation scripts, environment specifications, and instructions for reproducing the experiments will be provided in this repository.
+The dataset must remain outside the GitHub repository.
 
-## Software Environment
+Example configuration:
 
-The exact Python, PyTorch, CUDA, scikit-learn, and other dependency versions will be documented after environment verification.
+**Windows PowerShell**
+```powershell
+$env:FER_DATA_DIR = "D:\Datasets\FERPlus"
+```
 
-## Citation
+**Linux**
+```bash
+export FER_DATA_DIR="/path/to/FERPlus"
+```
 
-Citation information will be added after the associated manuscript is finalized.
+Configure the variable according to the actual local dataset directory structure expected by the implementation scripts.
 
-## Repository Status
+## 3. Experimental Configuration
 
-This repository is currently being organized and verified for reproducibility.
+The principal experimental configuration includes:
+
+| Parameter | Configuration |
+|---|---|
+| Feature extraction backbones | ResNet50, VGG16, InceptionV3 |
+| Feature dimension before PCA | 8192 |
+| PCA target explained variance | 95% |
+| Raw-fusion PCA dimension | 686 |
+| Classifier | RBF-SVM |
+| Hyperparameter selection | Validation Macro-F1 |
+| PCA fitting | Training data only |
+
+Experimental configurations may differ across individual ablation studies. Refer to the corresponding scripts and experiment documentation for the specific settings.
+
+## 4. Repository Structure
+
+```text
+FER-Attention-Adaptive-Fusion/
+│
+├── src/
+│   └── Python source and experimental scripts
+│
+├── configs/
+│   └── Configuration files
+│
+├── docs/
+│   └── Project documentation
+│
+├── experiments/
+│   └── Experiment-related materials
+│
+├── results/
+│   └── Experimental results
+│
+├── README.md
+└── .gitignore
+```
+
+The `src/` directory contains the Python implementation scripts. The other directories are intended for their respective configurations, documentation, experiments, and results.
+
+## 5. Software Environment
+
+The implementation uses Python and deep learning and machine learning libraries.
+
+The exact dependency versions, hardware configuration, and software compatibility requirements are subject to final environment verification.
+
+Users should consult the verified environment specifications before attempting full reproduction.
+
+## 6. Reproducibility Guidelines
+
+The following practices are important for maintaining experimental reproducibility:
+
+- Keep training, validation, and test partitions separate.
+- Fit PCA using training features only.
+- Perform hyperparameter selection using validation data.
+- Keep the test set reserved for final evaluation.
+- Preserve the original dataset and its split assignments.
+- Maintain consistent feature and label ordering.
+- Record random seeds and experimental configurations.
+- Report the actual experimental results generated by the implementation.
+
+For feature-based experiments, sample ordering and label alignment must be maintained throughout feature extraction, fusion, dimensionality reduction, and classification.
+
+## 7. Source Code and Execution
+
+The Python implementation scripts are available in the `src/` directory.
+
+The dataset path is configured locally using `FER_DATA_DIR`. Dataset files, trained checkpoints, and other large experimental artifacts are not distributed as part of the source-code package.
+
+Execution commands and experiment-specific workflows should be followed according to the corresponding verified implementation and configuration.
+
+## 8. Verification Status
+
+The source-code package has undergone static syntax checking.
+
+**Current verification status:**
+
+- Python syntax and AST checks: Passed for 19 source files.
+- Identified repository/data-path corrections: Applied.
+- Dataset-based execution: Not yet verified.
+- Complete training reruns: Not performed.
+- Historical metric reproduction: Not independently verified.
+- Feature sample-identity alignment: Requires additional verification where sample identifiers are unavailable.
+
+Therefore, the published source files should not be interpreted as independently validated reproduction of all previously reported experimental results.
+
+## 9. Data and Code Availability
+
+The source code is maintained in this repository.
+
+The FER+ dataset is not redistributed. Users must obtain it independently and configure its local location using `FER_DATA_DIR`.
+
+Dataset files, checkpoints, and other restricted or large experimental artifacts are excluded from the repository.
+
+## 10. Citation
+
+Citation information will be updated after the associated manuscript is finalized and its publication details become available.
+
+## 11. Repository Status
+
+This repository is being maintained for research transparency and reproducibility.
+
+The source-code package and its experimental workflows are undergoing verification. Additional documentation and verified execution instructions will be incorporated as the reproducibility audit progresses.
