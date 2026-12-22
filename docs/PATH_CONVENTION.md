@@ -6,6 +6,15 @@ The GitHub repository contains source code and documentation. FER+ data and gene
 
 - `FER_REPO_ROOT`: path to the local clone of `FER-Attention-Adaptive-Fusion` (optional; inferred from `src/` when scripts are run from the clone).
 - `FER_DATA_DIR`: path to the external FER+ working directory (recommended and normally required for the real dataset).
+### PCA script root configuration
+
+The three PCA experiment scripts also support the `--project-root` command-line argument.
+
+When `FER_DATA_DIR` is explicitly configured, that external data directory takes priority. Otherwise, the PCA scripts resolve the default dataset directory as:
+
+`<project-root>/datasets/FERPlus`
+
+This option allows the repository root to be specified explicitly without changing the experiment configuration or PCA computation.
 
 Example PowerShell setup:
 
