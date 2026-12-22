@@ -22,7 +22,8 @@ from sklearn.metrics import (
 )
 from sklearn.svm import SVC
 
-SEED = 42
+FEATURE_SEED = 42
+SVM_RANDOM_STATE = 42
 CLASS_NAMES = [
     "anger", "contempt", "disgust", "fear",
     "happiness", "neutral", "sadness", "surprise",
@@ -40,15 +41,15 @@ def project_root() -> Path:
 
 ROOT = project_root()
 FERPLUS_DIR = ROOT / "datasets" / "FERPlus"
-PCA_DIR = FERPLUS_DIR / "features" / f"pca_attention_adaptive_fusion_v2_seed{SEED}"
-RESULT_DIR = FERPLUS_DIR / "results" / f"rbf_svm_attention_adaptive_v2_seed{SEED}"
+PCA_DIR = FERPLUS_DIR / "features" / f"pca_attention_adaptive_fusion_v2_seed{FEATURE_SEED}"
+RESULT_DIR = FERPLUS_DIR / "results" / f"rbf_svm_attention_adaptive_v2_seed{FEATURE_SEED}"
 
 
 def load_split(split: str):
     """Load one PCA split from NPZ or PT, preferring PT for newer exports."""
     stem = {"train": "train_pca", "validation": "validation_pca", "test": "test_pca"}[split]
     candidates = [PCA_DIR / f"{stem}.pt", PCA_DIR / f"{stem}.npz"]
-    if SEED == 42:
+    if FEATURE_SEED == 42:
         candidates = [PCA_DIR / f"{stem}.npz", PCA_DIR / f"{stem}.pt"]
     path = next((p for p in candidates if p.is_file()), None)
     if path is None:
@@ -97,7 +98,7 @@ def main():
         raise ValueError("Class IDs present in train/validation/test are inconsistent")
 
     print("=" * 78)
-    print(f"FER+ V2 SEED {SEED} — RBF-SVM")
+    print(f"FER+ V2 FEATURE SEED {FEATURE_SEED} — RBF-SVM")
     print("=" * 78)
     print(f"Project root: {ROOT}")
     print(f"PCA input:    {PCA_DIR}")
@@ -114,7 +115,7 @@ def main():
             for gamma in GAMMA_VALUES:
                 model = SVC(kernel="rbf", C=C, gamma=gamma,
                             class_weight=class_weight, cache_size=6000,
-                            probability=False, random_state=SEED)
+                            probability=False, random_state=SVM_RANDOM_STATE)
                 start = time.time()
                 model.fit(X_train, y_train)
                 pred = model.predict(X_val)
@@ -136,7 +137,7 @@ def main():
     # Preserve the established protocol: refit selected configuration on TRAIN ONLY.
     final_model = SVC(kernel="rbf", C=best_params["C"], gamma=best_params["gamma"],
                       class_weight=best_params["class_weight"], cache_size=6000,
-                      probability=False, random_state=SEED)
+                      probability=False, random_state=SVM_RANDOM_STATE)
     start = time.time()
     final_model.fit(X_train, y_train)
     fit_seconds = time.time() - start
@@ -157,9 +158,10 @@ def main():
     }
     RESULT_DIR.mkdir(parents=True, exist_ok=True)
     payload = {
-        "seed_training": SEED,
-        "svm_random_state": SEED,
-        "feature_source": f"V2 attention adaptive fusion seed{SEED}",
+        "seed_training": FEATURE_SEED,
+        "svm_random_state": SVM_RANDOM_STATE,
+        "class_mapping": {str(i): name for i, name in enumerate(CLASS_NAMES)},
+        "feature_source": f"V2 attention adaptive fusion seed{FEATURE_SEED}",
         "pca_dimensions": int(X_train.shape[1]),
         "pca_fitted_on": "TRAIN ONLY",
         "kernel": "rbf",
