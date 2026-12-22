@@ -22,19 +22,29 @@ The experiments use the FER+ facial expression recognition dataset.
 
 ### Local Dataset Configuration
 
-The dataset location is configured through the `FER_DATA_DIR` environment variable. The dataset must remain outside the GitHub repository.
+The dataset location can be configured through the `FER_DATA_DIR` environment variable. The dataset must remain outside the GitHub repository.
 
 **Windows PowerShell**
+
 ```powershell
 $env:FER_DATA_DIR = "D:\Datasets\FERPlus"
 ```
 
 **Linux**
+
 ```bash
 export FER_DATA_DIR="/path/to/FERPlus"
 ```
 
-The configured directory must follow the structure expected by the relevant implementation scripts.
+If `FER_DATA_DIR` is not set, the default dataset location is:
+
+```text
+<repository-root>/datasets/FERPlus
+```
+
+For the PCA experiment scripts, the `--project-root` argument can specify the repository root when the default dataset location is used. An explicitly configured `FER_DATA_DIR` takes priority over this fallback.
+
+The configured dataset directory must follow the structure expected by the relevant implementation scripts.
 
 ## 3. Experimental Configuration
 
@@ -56,19 +66,24 @@ Individual adaptive-fusion and ablation experiments may use different configurat
 
 ```text
 FER-Attention-Adaptive-Fusion/
-│
-├── configs/
-├── docs/
-├── experiments/
-├── results/
-├── src/
-│   └── Python implementation scripts
-│
-├── README.md
-└── .gitignore
+|
+|-- configs/
+|-- docs/
+|-- experiments/
+|-- results/
+|-- src/
+|   |-- fer_paths.py
+|   |-- Python implementation scripts
+|
+|-- tests/
+|   |-- test_path_regression.py
+|
+|-- README.md
+|-- .gitignore
 ```
 
-- `src/`: Feature extraction, fusion, PCA, classification, and ablation scripts.
+- `src/`: Feature extraction, fusion, PCA, classification, path configuration, and ablation scripts.
+- `tests/`: Automated regression tests for repository and dataset path resolution.
 - `configs/`: Experimental configuration files.
 - `docs/`: Project and methodological documentation.
 - `experiments/`: Experiment-related materials.
@@ -105,18 +120,21 @@ Configure the local dataset location using `FER_DATA_DIR` before running the rel
 
 ## 8. Verification Status
 
-The source-code package has undergone static syntax and Abstract Syntax Tree (AST) checks.
+The source-code package has undergone Python syntax compilation and path regression testing.
 
 | Verification item | Current status |
 |---|---|
-| Python syntax and AST checks | Passed for 19 Python source files |
-| Identified repository/data-path corrections | Applied |
+| Python syntax compilation | Passed for all 20 source files |
+| Path regression tests | Passed — 3/3 tests |
+| Repository/data-path corrections | Applied |
 | Dataset-based execution | Not yet verified |
 | Complete training reruns | Not performed |
 | Historical metric reproduction | Not independently verified |
 | Feature sample-identity alignment | Additional verification required where sample identifiers are unavailable |
 
-Static code checks establish basic source-code validity but do not establish successful dataset execution or reproduction of historical experimental metrics.
+The path regression tests cover explicit environment-based path resolution, the default dataset fallback, and feature/results directory resolution.
+
+Static code checks and path regression tests establish basic source-code and path-configuration validity. They do not establish successful dataset execution or reproduction of historical experimental metrics.
 
 ## 9. Data and Code Availability
 
