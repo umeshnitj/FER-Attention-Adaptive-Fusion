@@ -84,8 +84,9 @@ FER-Attention-Adaptive-Fusion/
 |-- .gitignore
 ```
 
-- `src/`: Feature extraction, fusion, PCA, classification, path configuration, and ablation scripts.
+- `src/`: Feature extraction, fusion, PCA, classification, path configuration, ablation scripts, and the PCA-141 evidence audit (`audit_pca141_evidence.py`).
 - `tests/`: Automated regression tests for repository and dataset path resolution.
+- `.github/workflows/ci.yml`: Lightweight GitHub Actions checks for Python source compilation and path regression tests.
 - `configs/`: Experimental configuration files.
 - `docs/`: Project and methodological documentation.
 - `experiments/`: Experiment-related materials.
@@ -132,8 +133,9 @@ The source-code package has undergone Python syntax compilation and path regress
 
 | Verification item | Current status |
 |---|---|
-| Python syntax compilation | Passed for all 20 source files |
-| Path regression tests | Passed — 3/3 tests |
+| Python syntax compilation | Passed for all 22 source files |
+| Path regression tests | Passed — 3/3 tests
+| GitHub Actions lightweight CI | Passed — latest run checks source compilation and path regression tests |
 | Repository/data-path corrections | Applied |
 | Dataset-based execution | Not yet verified |
 | Complete training reruns | Not performed |
