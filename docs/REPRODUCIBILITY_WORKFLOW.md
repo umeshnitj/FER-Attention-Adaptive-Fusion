@@ -1,0 +1,189 @@
+# FER+ Reproducibility Workflow
+
+This document describes the source-code workflow for the FER+ experiments in this repository. It is an execution guide derived from the current scripts; it is **not** a claim that a fresh end-to-end run has been completed on another machine.
+
+## 1. Repository and data locations
+
+Keep the repository clone and FER+ working data separate. Do not commit the dataset, extracted images, feature tensors, checkpoints, or generated experiment outputs.
+
+The data directory must contain:
+
+```text
+FERPlus/
+├── train_metadata.csv
+├── validation_metadata.csv
+├── test_metadata.csv
+├── generated/
+│   ├── FER2013Train/
+│   ├── FER2013Valid/
+│   └── FER2013Test/
+├── features/
+└── results/
+```
+
+Each metadata CSV must include `image_name` and integer `label` columns. Image names must resolve inside the corresponding split image folder. The feature extraction script validates missing files, duplicate names, labels, feature dimensions, and saved metadata alignment.
+
+Set the repository and external data paths before running scripts.
+
+### Windows PowerShell
+
+Run from the repository root:
+
+```powershell
+$env:FER_REPO_ROOT = (Get-Location).Path
+$env:FER_DATA_DIR = "D:\Datasets\FERPlus"
+```
+
+### Linux
+
+Run from the repository root:
+
+```bash
+export FER_REPO_ROOT="$(pwd)"
+export FER_DATA_DIR="/path/to/FERPlus"
+```
+
+If `FER_DATA_DIR` is not set, scripts using `fer_paths.py` fall back to `<repository-root>/datasets/FERPlus`. An explicit `FER_DATA_DIR` takes priority.
+
+## 2. Python environment
+
+Use a Python environment with the packages imported by the scripts, including PyTorch, torchvision, NumPy, pandas, Pillow, scikit-learn, and joblib. Install versions compatible with the user's operating system and CUDA setup.
+
+The repository currently does not provide a fully pinned, independently verified dependency lockfile. Record the actual Python, PyTorch, torchvision, CUDA, scikit-learn, and GPU versions used for any reported run.
+
+The feature extractor loads the default pretrained torchvision weights for ResNet50, VGG16, and InceptionV3. The first run may therefore require network access to download pretrained weights, unless they are already cached.
+
+## 3. Extract multi-backbone features
+
+With the FER+ metadata and image folders in place, run from the repository root:
+
+```powershell
+python .\src\extract_multibackbone_features.py
+```
+
+The equivalent command on Linux is:
+
+```bash
+python ./src/extract_multibackbone_features.py
+```
+
+The script extracts frozen pretrained features for train, validation, and test splits and writes them under:
+
+```text
+<FER_DATA_DIR>/features/
+├── resnet50_train.pt
+├── resnet50_validation.pt
+├── resnet50_test.pt
+├── vgg16_train.pt
+├── vgg16_validation.pt
+├── vgg16_test.pt
+├── inception_v3_train.pt
+├── inception_v3_validation.pt
+├── inception_v3_test.pt
+└── corresponding *_metadata.csv files
+```
+
+Expected feature dimensions are ResNet50 = 2048, VGG16 = 4096, and InceptionV3 = 2048. The extractor saves labels and sample indices with each tensor and checks label alignment against the metadata. Existing outputs are skipped only when both tensor and metadata pass its validation; invalid or incomplete pairs are regenerated.
+
+## 4. Train the matched-dimensional A1–A4 ablations
+
+The matched ablation generator consumes the nine backbone feature tensors from Section 3. It produces four variants, each with 512-dimensional fused features:
+
+- A1: Projection + Common Compression
+- A2: Projection + Channel Attention + Common Compression
+- A3: Projection + Adaptive Gating + Fusion
+- A4: Projection + Channel Attention + Adaptive Gating + Fusion
+
+Run each seed separately. The script refuses to overwrite an existing seed output directory.
+
+### Windows PowerShell
+
+```powershell
+$env:FER_SEED = "42"
+python .\src\controlled_ablation_v2_matched.py
+
+$env:FER_SEED = "123"
+python .\src\controlled_ablation_v2_matched.py
+
+$env:FER_SEED = "2024"
+python .\src\controlled_ablation_v2_matched.py
+```
+
+### Linux
+
+```bash
+FER_SEED=42 python ./src/controlled_ablation_v2_matched.py
+FER_SEED=123 python ./src/controlled_ablation_v2_matched.py
+FER_SEED=2024 python ./src/controlled_ablation_v2_matched.py
+```
+
+Each run writes to:
+
+```text
+<FER_DATA_DIR>/features/controlled_ablation_matched_seed{42|123|2024}/
+├── A1_projection/
+├── A2_attention/
+├── A3_adaptive/
+├── A4_full/
+├── experiment_config.json
+└── ablation_summary.json
+```
+
+Each variant directory contains train, validation, and test fused feature tensors, the trained model checkpoint, training history, and a summary. Checkpoint selection is based on validation Macro-F1; the test split is not used for checkpoint selection.
+
+## 5. Run common-dimensional PCA + RBF-SVM evaluation
+
+After the corresponding matched-feature seed run has completed, run its matching evaluation script:
+
+### Windows PowerShell
+
+```powershell
+python .\src\controlled_ablation_common_pca_svm_seed42.py
+python .\src\controlled_ablation_common_pca_svm_seed123.py
+python .\src\controlled_ablation_common_pca_svm_seed2024.py
+```
+
+### Linux
+
+```bash
+python ./src/controlled_ablation_common_pca_svm_seed42.py
+python ./src/controlled_ablation_common_pca_svm_seed123.py
+python ./src/controlled_ablation_common_pca_svm_seed2024.py
+```
+
+For each seed, the script evaluates all four variants at the same fixed PCA dimensions: 64, 128, and 141. PCA is fitted on the training features only. Eight RBF-SVM configurations are compared using validation Macro-F1. The selected configuration is then evaluated on the held-out test split.
+
+Outputs are written under:
+
+```text
+<FER_DATA_DIR>/results/controlled_ablation_common_pca_seed{42|123|2024}/
+```
+
+Each variant/dimension run records PCA-transformed features, the fitted PCA transform, the validation grid, the selected validation configuration, test predictions, confusion matrix, final metrics, and fitted SVM. The script refuses to overwrite an existing seed result directory.
+
+## 6. Separate raw-fusion baseline
+
+The original raw-fusion baseline is a separate pipeline and should not be confused with the matched-dimensional A1–A4 comparison. Its scripts are:
+
+1. `src/build_raw_fusion.py`
+2. `src/fit_pca_raw_fusion.py`
+3. `src/run_rbf_svm_baseline.py`
+
+The raw-fusion pipeline uses an 8192-dimensional concatenated representation and its own PCA/SVM protocol. Its PCA dimension and results are not the fixed 64/128/141-dimensional matched-ablation results.
+
+## 7. Reproducibility and interpretation safeguards
+
+- Preserve the frozen train, validation, and test split assignments.
+- Keep label encoding and sample order consistent across all backbones and variants.
+- Do not fit PCA on validation or test features.
+- Do not select checkpoints or SVM hyperparameters using test metrics.
+- Do not treat the raw-fusion baseline as a matched-dimensional A1–A4 ablation.
+- Keep all generated data artifacts outside the Git repository.
+- Record the software/hardware environment, seed, configuration, and output summaries for each run.
+- Existing-output protections are intentional. Do not delete or overwrite prior runs casually; use a new data directory or archive an existing run before intentionally regenerating it.
+
+## 8. Current verification boundary
+
+The repository's reported static checks and path regression tests establish syntax and path-resolution checks only. The previously inspected local workflow also includes tensor-level checks of the saved matched features. These checks do not replace a clean, independent end-to-end run from the documented commands.
+
+Do not describe all experiments or historical manuscript metrics as independently reproduced solely because the scripts compile or path tests pass. A complete reproduction claim requires successful execution from the documented inputs and verification of the generated outputs and metrics.
