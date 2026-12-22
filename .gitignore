@@ -217,6 +217,47 @@ tempCodeRunnerFile.py
 # Marimo
 marimo/_static/
 marimo/_lsp/
+# ==========================================
+# FER+ Research Project: Dataset and Artifacts
+# ==========================================
+
+# Dataset files (never commit datasets)
+/datasets/
+
+# Extracted feature directories
+/features/
+
+# Generated results: retain repository documentation
+/results/*
+!/results/README.md
+!/results/.gitkeep
+
+# Model checkpoints and trained weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# Serialized features and intermediate data
+*.pkl
+*.pickle
+*.joblib
+*.npy
+*.npz
+*.h5
+*.hdf5
+
+# Experiment outputs and monitoring
+runs/
+wandb/
+tensorboard/
+lightning_logs/
+
+# Local environment and operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
 __marimo__/
 
 # Streamlit
