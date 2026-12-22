@@ -198,3 +198,18 @@ The raw-fusion pipeline uses an 8192-dimensional concatenated representation and
 The repository's reported static checks and path regression tests establish syntax and path-resolution checks only. The previously inspected local workflow also includes tensor-level checks of the saved matched features. These checks do not replace a clean, independent end-to-end run from the documented commands.
 
 Do not describe all experiments or historical manuscript metrics as independently reproduced solely because the scripts compile or path tests pass. A complete reproduction claim requires successful execution from the documented inputs and verification of the generated outputs and metrics.
+
+## PCA-141 evidence audit (no retraining)
+
+After the three seed-specific PCA–RBF-SVM runs have completed and their output folders are present under `FER_DATA_DIR/results/`, run the audit from the repository root:
+
+```powershell
+$env:FER_REPO_ROOT = (Get-Location).Path
+$env:FER_DATA_DIR = "C:\path\to\FERPlus"
+python -m pip install -r requirements.txt
+python src/audit_pca141_evidence.py
+```
+
+The audit checks the 12 committed PCA-141 CSV rows against the corresponding per-run `final_results.json` files and each seed summary. It also checks that the chosen SVM configuration is the maximum validation Macro-F1 entry, that test data were not used for selection, that test metrics recomputed from `test_predictions.csv` match the JSON, and that `test_confusion_matrix.csv` matches those predictions.
+
+This audit reads existing artifacts only; it does not retrain models or modify experiment outputs. It requires the original result folders for seeds 42, 123, and 2024. A missing artifact is reported as an audit failure rather than silently skipped. The audit script is not part of the lightweight GitHub Actions job because the private FER+ data and generated result artifacts are intentionally not stored in the repository.
