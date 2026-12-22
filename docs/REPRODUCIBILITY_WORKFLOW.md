@@ -47,9 +47,20 @@ If `FER_DATA_DIR` is not set, scripts using `fer_paths.py` fall back to `<reposi
 
 ## 2. Python environment
 
-Use a Python environment with the packages imported by the scripts, including PyTorch, torchvision, NumPy, pandas, Pillow, scikit-learn, and joblib. Install versions compatible with the user's operating system and CUDA setup.
+Use Python 3.10 or newer. Install the core Python dependencies from the repository root:
 
-The repository currently does not provide a fully pinned, independently verified dependency lockfile. Record the actual Python, PyTorch, torchvision, CUDA, scikit-learn, and GPU versions used for any reported run.
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+The `requirements.txt` file lists NumPy, pandas, Pillow, scikit-learn, joblib, and pytest. Install **PyTorch and torchvision separately** using the official [PyTorch installation selector](https://pytorch.org/get-started/locally/) so that the selected packages match the operating system, Python version, and CPU/CUDA configuration:
+
+```bash
+python -c "import torch, torchvision; print('torch', torch.__version__); print('torchvision', torchvision.__version__); print('CUDA available', torch.cuda.is_available())"
+```
+
+The repository does not yet provide a fully pinned, independently verified dependency lockfile. The unpinned core requirements file is an installation starting point, not a guarantee of bit-for-bit environment reproduction. Record the actual Python, PyTorch, torchvision, NumPy, pandas, Pillow, scikit-learn, joblib, CUDA, and GPU versions used for each reported run.
 
 The feature extractor loads the default pretrained torchvision weights for ResNet50, VGG16, and InceptionV3. The first run may therefore require network access to download pretrained weights, unless they are already cached.
 
