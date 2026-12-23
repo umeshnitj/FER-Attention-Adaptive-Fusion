@@ -4,7 +4,7 @@ This directory documents experimental result summaries and their verification st
 
 ## Current Status
 
-A PCA-141 per-seed metrics CSV is included as a transcription of previously inspected local summaries. Raw per-run JSON files, test predictions, confusion matrices, fitted PCA objects, and classifier artifacts are not included in this repository.
+A PCA-141 per-seed metrics CSV and a selected evidence archive for the manuscript's variable-dimensional V2 Table 9 runs are included. The Table 9 archive contains per-seed result JSON, validation grids, confusion matrices, and seed-42 PCA metadata. It does not contain all prediction-level files, fitted PCA objects, classifier artifacts, or model checkpoints.
 
 The repository's experimental source code is maintained in the `src/` directory.
 
@@ -141,3 +141,12 @@ The SVM script is designed to save `validation_results.csv`, `best_validation_co
 ### A0 audit utility
 
 Added `src/audit_a0_evidence.py` to check the original A0 raw-fusion PCA/SVM output folder without retraining. It validates PCA metadata and split tensor dimensions, validation-grid selection, test predictions and class-name alignment, recomputed test metrics, and confusion-matrix consistency. Run it using the command in `docs/REPRODUCIBILITY_WORKFLOW.md`. The user ran the audit against the original local A0 output folder and it passed. It confirmed the 8192-to-686 PCA metadata, 0.95001978 explained variance, expected split tensor dimensions, validation-grid selection, 3,285 test predictions, recomputed test metrics (accuracy 0.778995, Macro-F1 0.670845, balanced accuracy 0.607332), and exact confusion-matrix agreement. This is an artifact-consistency audit of existing local outputs, not fresh training or independent reproduction from raw images. The raw artifacts remain outside this repository.
+
+
+## Manuscript Table 9 — archived V2 source evidence
+
+Selected source artifacts for the variable-dimensional V2 three-seed runs are archived under [`table9_v2_seeded/`](table9_v2_seeded/), with a detailed inventory and audit report in [`table9_v2_seeded/README.md`](table9_v2_seeded/README.md). The archive includes each seed's final metrics JSON, validation grid, and confusion matrix; it also includes seed-42 PCA metadata and the seed-2024 publication-metrics summary.
+
+An audit repeated from the uploaded source files verified the validation-selected configuration, 3,285-row confusion-matrix totals, and agreement of recomputed accuracy, Macro-F1, and balanced accuracy with the saved JSON for seeds 42, 123, and 2024. For seeds 123 and 2024, the JSON-embedded confusion matrices also match their CSV files. Seed-42 PCA metadata records 135 components from 512 dimensions, 95.03257% explained variance, and TRAIN-ONLY fitting.
+
+The archive is deliberately selective: seed-123 prediction rows were not supplied; seed-42 and seed-2024 prediction CSVs were supplied but remain outside the repository archive; fitted PCA/SVM objects, feature tensors, and checkpoints are not included. This is an artifact-consistency audit, not fresh training or independent end-to-end reproduction. The FER+ dataset is not included. Keep this repository private until the reviewer/reproducibility workflow is finalized.
