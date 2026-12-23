@@ -1,0 +1,17 @@
+{
+    "method": "Attention + Adaptive Fusion V2",
+    "seed": 42,
+    "pca_method": "sklearn PCA",
+    "n_components": 135,
+    "variance_target": 0.95,
+    "explained_variance": 0.9503257274627686,
+    "explained_variance_percent": 95.0325698852539,
+    "original_dimension": 512,
+    "train_samples": 26040,
+    "validation_samples": 3316,
+    "test_samples": 3285,
+    "fit_on": "TRAIN ONLY",
+    "validation_usage": "TRANSFORM ONLY",
+    "test_usage": "TRANSFORM ONLY",
+    "random_state": 42
+}
