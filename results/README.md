@@ -76,3 +76,16 @@ For each variant and PCA dimension (64, 128, 141), the run directory is expected
 - `best_rbf_svm.joblib` — selected fitted classifier.
 
 These filenames are derived from the current evaluation scripts. The local PCA-141 audit verified the 12 records for the four variants at dimension 141 across the three seeds. It did not audit all 36 configurations across dimensions 64, 128, and 141, nor did it upload raw artifacts to GitHub. Preserve dimensions 64 and 128 as separate analyses; do not mix them into the PCA-141 aggregate.
+
+
+## Distinction from manuscript tables
+
+The locally audited PCA-141 CSV documents a **separate fixed-dimensional A1–A4 follow-up evaluation**: all four variants are evaluated at PCA dimension 141 across seeds 42, 123, and 2024. It must not be substituted for manuscript tables that report earlier experiments with different PCA dimensions or checkpoints.
+
+In the current manuscript version inspected on 23 December 2026:
+
+- The component-level ablation table reports variant-specific PCA dimensions (A1: 456, A2: 588, A3: 165, A4: 141) and a separate controlled-ablation run.
+- The principal V2 three-seed table reports the A4 runs at PCA dimensions 135, 117, and 143, respectively.
+- The raw-fusion baseline is a separate 8192-D concatenation reduced to 686 PCA dimensions at a 95% variance target.
+
+These are distinct experiment protocols/checkpoint sets. The PCA-141 follow-up audit verifies its own 12 records; it does **not** independently validate the manuscript's earlier component-level table or the manuscript's variable-dimension V2 three-seed table. Do not combine their metrics or describe them as the same run. Before final manuscript/repository release, retain a clear mapping from each manuscript table to its exact source run, configuration, and saved evidence artifacts.
