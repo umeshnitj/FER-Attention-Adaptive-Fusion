@@ -1,0 +1,12 @@
+{
+  "seed": 2024,
+  "test_samples": 3285,
+  "pca_dimensions": 143,
+  "accuracy": 0.7741248097412481,
+  "macro_precision": 0.7948678688125366,
+  "macro_recall": 0.6150166797286539,
+  "macro_f1": 0.6669259242099105,
+  "macro_roc_auc": 0.8857318587376639,
+  "micro_roc_auc": 0.9488693558225053,
+  "macro_average_precision": 0.6651988301556252
+}
