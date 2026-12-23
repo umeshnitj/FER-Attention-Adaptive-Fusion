@@ -92,6 +92,20 @@ These are distinct experiment protocols/checkpoint sets. The PCA-141 follow-up a
 
 ## Archived source evidence — seed-42 controlled ablation
 
+### Table 8 numerical cross-check against the archived JSON
+
+The four rows in the manuscript's component-level Table 8 were compared with `archive/controlled_ablation_seed42_summary.json`. The archived JSON agrees with the manuscript at the displayed precision:
+
+| Variant | PCA dim. | Validation Macro-F1 (%) | Test accuracy (%) | Test Macro-F1 (%) | Balanced accuracy (%) |
+|---|---:|---:|---:|---:|---:|
+| A1: Projection only | 456 | 67.20 | 77.38 | 67.80 | 63.34 |
+| A2: Projection + Attention | 588 | 67.24 | 77.78 | 67.64 | 62.02 |
+| A3: Projection + Adaptive Gate | 165 | 65.89 | 77.66 | 67.35 | 61.58 |
+| A4: Full V2 | 141 | 67.08 | 78.02 | 66.77 | 61.76 |
+
+The JSON also records PCA fit on TRAIN ONLY and `test_used_for_selection: false` for all four variants. This is a numerical/source-summary cross-check for Table 8, not an independent rerun: the raw prediction arrays, confusion matrices, fitted PCA/SVM objects, and original model checkpoints are not included in the repository. The manuscript explicitly distinguishes the controlled-ablation A4 checkpoint from the separate Seed-42 V2 run in Table 9; keep those runs separate.
+
+
 The original `controlled_ablation_summary.json` for the seed-42 component ablation is archived at [`archive/controlled_ablation_seed42_summary.json`](archive/controlled_ablation_seed42_summary.json). It contains all four A1–A4 records, their PCA dimensions, explained variance, validation-selected RBF-SVM configurations, validation Macro-F1, test metrics, and protocol flags. The recorded protocol states that PCA was fit on training data only and that the test set was not used for model selection.
 
 This artifact supports the seed-42 component-ablation summary (manuscript Table 8). It does **not** provide the original prediction CSVs, confusion matrices, fitted PCA/SVM objects, or the independent three-seed V2 artifacts used for manuscript Table 9. Do not treat this one JSON file as a complete end-to-end reproduction package.
