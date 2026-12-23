@@ -1,0 +1,120 @@
+{
+  "protocol": {
+    "seed": 42,
+    "pca_fit": "TRAIN ONLY",
+    "variance_target": 0.95,
+    "svm": "RBF",
+    "C": [
+      1,
+      10
+    ],
+    "gamma": [
+      "scale",
+      0.001
+    ],
+    "class_weight": [
+      null,
+      "balanced"
+    ],
+    "selection": "Validation Macro-F1",
+    "test_used_for_selection": false
+  },
+  "variants": [
+    {
+      "variant": "A1_projection",
+      "seed": 42,
+      "original_dimension": 1536,
+      "pca_dimension": 456,
+      "explained_variance": 0.9501633644104004,
+      "explained_variance_percent": 95.01633644104004,
+      "pca_fit_on": "TRAIN ONLY",
+      "best_config": {
+        "C": 1.0,
+        "gamma": "scale",
+        "class_weight": "balanced"
+      },
+      "validation_macro_f1": 0.6719706362129572,
+      "test_used_for_selection": false,
+      "test_metrics": {
+        "accuracy": 0.7738203957382039,
+        "macro_precision": 0.8002510716872302,
+        "macro_recall": 0.6334152034787769,
+        "macro_f1": 0.6779861663104361,
+        "weighted_f1": 0.7728811315411119,
+        "balanced_accuracy": 0.6334152034787769
+      }
+    },
+    {
+      "variant": "A2_attention",
+      "seed": 42,
+      "original_dimension": 1536,
+      "pca_dimension": 588,
+      "explained_variance": 0.950140655040741,
+      "explained_variance_percent": 95.0140655040741,
+      "pca_fit_on": "TRAIN ONLY",
+      "best_config": {
+        "C": 10.0,
+        "gamma": "scale",
+        "class_weight": "balanced"
+      },
+      "validation_macro_f1": 0.6724146441744732,
+      "test_used_for_selection": false,
+      "test_metrics": {
+        "accuracy": 0.7777777777777778,
+        "macro_precision": 0.8081729097810928,
+        "macro_recall": 0.6202401841990205,
+        "macro_f1": 0.6763740010302461,
+        "weighted_f1": 0.7739008636290169,
+        "balanced_accuracy": 0.6202401841990205
+      }
+    },
+    {
+      "variant": "A3_adaptive",
+      "seed": 42,
+      "original_dimension": 512,
+      "pca_dimension": 165,
+      "explained_variance": 0.9501562118530273,
+      "explained_variance_percent": 95.01562118530273,
+      "pca_fit_on": "TRAIN ONLY",
+      "best_config": {
+        "C": 10.0,
+        "gamma": "scale",
+        "class_weight": null
+      },
+      "validation_macro_f1": 0.658936765061643,
+      "test_used_for_selection": false,
+      "test_metrics": {
+        "accuracy": 0.7765601217656012,
+        "macro_precision": 0.8147636265320948,
+        "macro_recall": 0.6158062160481755,
+        "macro_f1": 0.6735185224485483,
+        "weighted_f1": 0.7719958227758882,
+        "balanced_accuracy": 0.6158062160481755
+      }
+    },
+    {
+      "variant": "A4_full",
+      "seed": 42,
+      "original_dimension": 512,
+      "pca_dimension": 141,
+      "explained_variance": 0.950300931930542,
+      "explained_variance_percent": 95.0300931930542,
+      "pca_fit_on": "TRAIN ONLY",
+      "best_config": {
+        "C": 1.0,
+        "gamma": 0.001,
+        "class_weight": null
+      },
+      "validation_macro_f1": 0.6708019899382083,
+      "test_used_for_selection": false,
+      "test_metrics": {
+        "accuracy": 0.7802130898021309,
+        "macro_precision": 0.7956733853629181,
+        "macro_recall": 0.6175990475726103,
+        "macro_f1": 0.6677472464899268,
+        "weighted_f1": 0.7755773246782419,
+        "balanced_accuracy": 0.6175990475726103
+      }
+    }
+  ]
+}
