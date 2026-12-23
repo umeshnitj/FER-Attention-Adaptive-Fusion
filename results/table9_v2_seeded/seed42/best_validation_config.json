@@ -1,0 +1,11 @@
+{
+    "selection_metric": "validation_macro_f1",
+    "best_validation_macro_f1": 0.6731317678688966,
+    "best_config": {
+        "C": 10,
+        "gamma": 0.001,
+        "class_weight": null
+    },
+    "seed": 42,
+    "pca_directory": "C:\\Users\\ermik\\OneDrive\\Desktop\\MIET\\Facial_Emotion_Research\\datasets\\FERPlus\\features\\pca_attention_adaptive_fusion_v2_seed42"
+}
