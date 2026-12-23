@@ -136,3 +136,8 @@ The repository contains the executable source for the A0 raw-fusion baseline:
 The SVM script is designed to save `validation_results.csv`, `best_validation_config.json`, `final_test_results.json`, `test_classification_report.txt`, `test_confusion_matrix.csv`, and `test_predictions.csv`. It refuses to overwrite a non-empty output directory. The PCA script similarly refuses to overwrite existing PCA artifacts.
 
 **Current evidence status:** the source scripts are present in this repository, and archived experiment notes report the A0 result (8192-D → 686-D, 95.002% variance; selected `C=10`, `gamma=scale`, `class_weight=None`; test accuracy 77.90%, Macro-F1 67.08%, balanced accuracy 60.73%). However, the original local PCA/SVM output files listed above have not yet been committed or independently inspected from their source directory. Therefore, source-code availability and historical metric notes do not amount to a raw-artifact audit or a fresh rerun. Keep A0 separate from the 141-dimensional A1–A4 fixed-dimensional comparison.
+
+
+### A0 audit utility
+
+Added `src/audit_a0_evidence.py` to check the original A0 raw-fusion PCA/SVM output folder without retraining. It validates PCA metadata and split tensor dimensions, validation-grid selection, test predictions and class-name alignment, recomputed test metrics, and confusion-matrix consistency. Run it using the command in `docs/REPRODUCIBILITY_WORKFLOW.md`. The script has not yet been run against the original local A0 output folder because those artifacts are not in this repository.
