@@ -123,3 +123,16 @@ The archived experiment-history notes report the following per-seed V2 RBF-SVM t
 Recalculation from these three archived per-seed summaries gives mean ± sample standard deviation (percentage points): accuracy **77.48 ± 0.63**, Macro-F1 **66.02 ± 0.81**, and balanced accuracy **61.04 ± 0.41**. The manuscript reports Macro-F1 as **66.01 ± 0.81**; the 0.01-point difference is consistent with rounding or use of higher-precision source values not retained in the archived notes. The other two aggregates reproduce at the displayed precision.
 
 **Evidence limitation:** these per-seed values are recovered from archived experiment-history notes, not from the original three seed-specific JSON files or prediction arrays. This arithmetic cross-check validates the aggregation of the transcribed values only. It does not independently verify the underlying predictions, confusion matrices, checkpoint identities, PCA transforms, or SVM artifacts. Retain the original per-seed output folders to complete that audit.
+
+
+## A0 raw-fusion baseline — code and artifact mapping
+
+The repository contains the executable source for the A0 raw-fusion baseline:
+
+- `src/build_raw_fusion.py` — concatenates the three backbone feature sets.
+- `src/fit_pca_raw_fusion.py` — fits 95%-variance PCA on TRAIN ONLY and transforms validation/test; it writes `pca_95percent.joblib`, split-level `.npz` files, and `pca_summary.json` under `<FER_DATA_DIR>/features/pca_raw_fusion/`.
+- `src/run_rbf_svm_baseline.py` — evaluates the eight RBF-SVM configurations using validation Macro-F1 and then evaluates the selected configuration on the held-out test split. Its output directory is `<FER_DATA_DIR>/results/rbf_svm_baseline/`.
+
+The SVM script is designed to save `validation_results.csv`, `best_validation_config.json`, `final_test_results.json`, `test_classification_report.txt`, `test_confusion_matrix.csv`, and `test_predictions.csv`. It refuses to overwrite a non-empty output directory. The PCA script similarly refuses to overwrite existing PCA artifacts.
+
+**Current evidence status:** the source scripts are present in this repository, and archived experiment notes report the A0 result (8192-D → 686-D, 95.002% variance; selected `C=10`, `gamma=scale`, `class_weight=None`; test accuracy 77.90%, Macro-F1 67.08%, balanced accuracy 60.73%). However, the original local PCA/SVM output files listed above have not yet been committed or independently inspected from their source directory. Therefore, source-code availability and historical metric notes do not amount to a raw-artifact audit or a fresh rerun. Keep A0 separate from the 141-dimensional A1–A4 fixed-dimensional comparison.
