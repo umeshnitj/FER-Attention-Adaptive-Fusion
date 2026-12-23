@@ -89,3 +89,9 @@ In the current manuscript version inspected on 23 December 2026:
 - The raw-fusion baseline is a separate 8192-D concatenation reduced to 686 PCA dimensions at a 95% variance target.
 
 These are distinct experiment protocols/checkpoint sets. The PCA-141 follow-up audit verifies its own 12 records; it does **not** independently validate the manuscript's earlier component-level table or the manuscript's variable-dimension V2 three-seed table. Do not combine their metrics or describe them as the same run. Before final manuscript/repository release, retain a clear mapping from each manuscript table to its exact source run, configuration, and saved evidence artifacts.
+
+## Archived source evidence — seed-42 controlled ablation
+
+The original `controlled_ablation_summary.json` for the seed-42 component ablation is archived at [`archive/controlled_ablation_seed42_summary.json`](archive/controlled_ablation_seed42_summary.json). It contains all four A1–A4 records, their PCA dimensions, explained variance, validation-selected RBF-SVM configurations, validation Macro-F1, test metrics, and protocol flags. The recorded protocol states that PCA was fit on training data only and that the test set was not used for model selection.
+
+This artifact supports the seed-42 component-ablation summary (manuscript Table 8). It does **not** provide the original prediction CSVs, confusion matrices, fitted PCA/SVM objects, or the independent three-seed V2 artifacts used for manuscript Table 9. Do not treat this one JSON file as a complete end-to-end reproduction package.
