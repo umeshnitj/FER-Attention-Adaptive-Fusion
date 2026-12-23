@@ -213,3 +213,15 @@ python src/audit_pca141_evidence.py
 The audit checks the 12 committed PCA-141 CSV rows against the corresponding per-run `final_results.json` files and each seed summary. It also checks that the chosen SVM configuration is the maximum validation Macro-F1 entry, that test data were not used for selection, that test metrics recomputed from `test_predictions.csv` match the JSON, and that `test_confusion_matrix.csv` matches those predictions.
 
 This audit reads existing artifacts only; it does not retrain models or modify experiment outputs. It requires the original result folders for seeds 42, 123, and 2024. A missing artifact is reported as an audit failure rather than silently skipped. The audit script is not part of the lightweight GitHub Actions job because the private FER+ data and generated result artifacts are intentionally not stored in the repository.
+
+
+### Recorded local audit outcome (23 December 2026)
+
+The user ran `python src\audit_pca141_evidence.py` against the original local result folders. The script reported PASS for all four variants (A1_projection, A2_attention, A3_adaptive, A4_full) at PCA dimension 141 for each of seeds 42, 123, and 2024, followed by:
+
+```text
+Verified records: 12/12
+AUDIT PASSED: CSV, final JSON, validation selection, predictions, and confusion matrices agree.
+```
+
+This establishes consistency of the existing PCA-141 evidence artifacts for those 12 seed/variant records. It does not establish a fresh model-training run, reproduction from the raw FER+ images, or verification of the PCA-64 and PCA-128 configurations. The raw per-run artifacts remain in the user's local data directory and are intentionally not committed to this repository.
