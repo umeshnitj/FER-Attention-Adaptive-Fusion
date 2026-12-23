@@ -1,0 +1,41 @@
+{
+  "seed_training": 2024,
+  "svm_random_state": 42,
+  "feature_source": "V2 attention adaptive fusion seed2024",
+  "pca_dimensions": 143,
+  "pca_fitted_on": "TRAIN ONLY",
+  "kernel": "rbf",
+  "best_parameters": {"C": 10, "gamma": "scale", "class_weight": null},
+  "validation": {"macro_f1": 0.6679975521045449},
+  "test": {
+    "accuracy": 0.7741248097412481,
+    "macro_precision": 0.7948678688125366,
+    "macro_recall": 0.6150166797286539,
+    "macro_f1": 0.6669259242099105,
+    "weighted_f1": 0.770304294198275,
+    "balanced_accuracy": 0.6150166797286539
+  },
+  "classification_report": {
+    "anger": {"precision":0.7415730337078652,"recall":0.6947368421052632,"f1-score":0.717391304347826,"support":285.0},
+    "contempt": {"precision":1.0,"recall":0.2857142857142857,"f1-score":0.4444444444444444,"support":21.0},
+    "disgust": {"precision":0.8181818181818182,"recall":0.42857142857142855,"f1-score":0.5625,"support":21.0},
+    "fear": {"precision":0.7450980392156863,"recall":0.4367816091954023,"f1-score":0.5507246376811594,"support":87.0},
+    "happiness": {"precision":0.8444444444444444,"recall":0.8416389811738649,"f1-score":0.8430393788130893,"support":903.0},
+    "neutral": {"precision":0.7583201267828843,"recall":0.8365384615384616,"f1-score":0.7955112219451371,"support":1144.0},
+    "sadness": {"precision":0.6594594594594595,"recall":0.5907990314769975,"f1-score":0.6232439335887612,"support":413.0},
+    "surprise": {"precision":0.7918660287081339,"recall":0.805352798053528,"f1-score":0.7985524728588661,"support":411.0},
+    "accuracy": 0.7741248097412481,
+    "macro avg": {"precision":0.7948678688125366,"recall":0.6150166797286539,"f1-score":0.6669259242099105,"support":3285.0},
+    "weighted avg": {"precision":0.7738870365689733,"recall":0.7741248097412481,"f1-score":0.770304294198275,"support":3285.0}
+  },
+  "confusion_matrix": [
+    [198,0,0,1,22,37,14,13],
+    [3,6,0,0,2,9,1,0],
+    [6,0,9,0,0,3,1,2],
+    [4,0,0,38,2,10,10,23],
+    [17,0,0,1,760,83,20,22],
+    [17,0,1,3,64,957,77,25],
+    [13,0,1,3,30,120,244,2],
+    [9,0,0,5,20,43,3,331]
+  ]
+}
