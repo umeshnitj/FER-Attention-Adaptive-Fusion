@@ -225,3 +225,16 @@ AUDIT PASSED: CSV, final JSON, validation selection, predictions, and confusion 
 ```
 
 This establishes consistency of the existing PCA-141 evidence artifacts for those 12 seed/variant records. It does not establish a fresh model-training run, reproduction from the raw FER+ images, or verification of the PCA-64 and PCA-128 configurations. The raw per-run artifacts remain in the user's local data directory and are intentionally not committed to this repository.
+
+
+## A0 raw-fusion evidence audit (no retraining)
+
+After the raw-fusion PCA and RBF-SVM runs have completed, set `FER_REPO_ROOT` and `FER_DATA_DIR` as above, then run:
+
+```powershell
+python src/audit_a0_evidence.py
+```
+
+The audit expects the A0 outputs under `FER_DATA_DIR/features/pca_raw_fusion/` and `FER_DATA_DIR/results/rbf_svm_baseline/`. It checks the 8192-to-686 PCA metadata, TRAIN-only PCA flag, split tensor dimensions and row counts, all eight validation configurations, validation Macro-F1 selection, the held-out 3,285-row test predictions, recomputed test metrics, and the saved confusion matrix. It also verifies that class-name columns in the prediction file agree with their numeric labels.
+
+This is an artifact-consistency check only; it does not retrain the PCA or SVM, and it cannot establish independent reproduction from raw images. The original A0 outputs are not currently committed to GitHub, so the audit requires the user's local FER+ data directory.
