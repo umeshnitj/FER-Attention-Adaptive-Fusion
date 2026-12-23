@@ -99,10 +99,12 @@ def audit(data_root: Path, repo_root: Path) -> None:
     if not {"validation_f1_macro", "C", "gamma", "class_weight"}.issubset(grid.columns):
         raise AssertionError("Validation grid missing required selection columns")
     selected = grid.loc[grid["validation_f1_macro"].idxmax()]
-    if not close(selected["validation_f1_macro"], best["validation_macro_f1"]):
-        raise AssertionError("Saved best config is not the validation Macro-F1 maximum")
+    # The training script stores the selected hyperparameters and selection
+    # protocol in best_validation_config.json; it does not store the best
+    # validation score there. Verify the selected row against those saved
+    # hyperparameters, and independently confirm it is the grid maximum.
     if not close(selected["C"], best["C"]) or str(selected["gamma"]) != str(best["gamma"]):
-        raise AssertionError("Saved best SVM hyperparameters differ from validation grid")
+        raise AssertionError("Saved best SVM hyperparameters differ from validation-grid maximum")
     selected_weight = None if str(selected["class_weight"]) in ("None", "nan") else str(selected["class_weight"])
     if selected_weight != best["class_weight"]:
         raise AssertionError("Saved class_weight differs from validation grid")
