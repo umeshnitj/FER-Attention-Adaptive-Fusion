@@ -95,3 +95,17 @@ These are distinct experiment protocols/checkpoint sets. The PCA-141 follow-up a
 The original `controlled_ablation_summary.json` for the seed-42 component ablation is archived at [`archive/controlled_ablation_seed42_summary.json`](archive/controlled_ablation_seed42_summary.json). It contains all four A1–A4 records, their PCA dimensions, explained variance, validation-selected RBF-SVM configurations, validation Macro-F1, test metrics, and protocol flags. The recorded protocol states that PCA was fit on training data only and that the test set was not used for model selection.
 
 This artifact supports the seed-42 component-ablation summary (manuscript Table 8). It does **not** provide the original prediction CSVs, confusion matrices, fitted PCA/SVM objects, or the independent three-seed V2 artifacts used for manuscript Table 9. Do not treat this one JSON file as a complete end-to-end reproduction package.
+
+## Manuscript Table 9 — three-seed V2 summary cross-check
+
+The archived experiment-history notes report the following per-seed V2 RBF-SVM test results:
+
+| Seed | PCA dimensions | Accuracy (%) | Macro-F1 (%) | Balanced accuracy (%) |
+|---:|---:|---:|---:|---:|
+| 42 | 135 | 78.1431 | 66.2437 | 60.9037 |
+| 123 | 117 | 76.8950 | 65.1138 | 60.7188 |
+| 2024 | 143 | 77.4125 | 66.6926 | 61.5017 |
+
+Recalculation from these three archived per-seed summaries gives mean ± sample standard deviation (percentage points): accuracy **77.48 ± 0.63**, Macro-F1 **66.02 ± 0.81**, and balanced accuracy **61.04 ± 0.41**. The manuscript reports Macro-F1 as **66.01 ± 0.81**; the 0.01-point difference is consistent with rounding or use of higher-precision source values not retained in the archived notes. The other two aggregates reproduce at the displayed precision.
+
+**Evidence limitation:** these per-seed values are recovered from archived experiment-history notes, not from the original three seed-specific JSON files or prediction arrays. This arithmetic cross-check validates the aggregation of the transcribed values only. It does not independently verify the underlying predictions, confusion matrices, checkpoint identities, PCA transforms, or SVM artifacts. Retain the original per-seed output folders to complete that audit.
