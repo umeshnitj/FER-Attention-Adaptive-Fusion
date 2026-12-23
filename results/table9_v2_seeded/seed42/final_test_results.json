@@ -1,0 +1,20 @@
+{
+    "method": "Channel Attention + Adaptive Fusion V2 + PCA + RBF-SVM",
+    "seed": 42,
+    "pca_directory": "C:\\Users\\ermik\\OneDrive\\Desktop\\MIET\\Facial_Emotion_Research\\datasets\\FERPlus\\features\\pca_attention_adaptive_fusion_v2_seed42",
+    "pca_dimension": 135,
+    "selection_metric": "Validation Macro-F1",
+    "best_validation_macro_f1": 0.6731317678688966,
+    "best_C": 10,
+    "best_gamma": 0.001,
+    "best_class_weight": null,
+    "test_accuracy": 0.7814307458143075,
+    "test_macro_precision": 0.8025765332699053,
+    "test_macro_recall": 0.6090371250461696,
+    "test_macro_f1": 0.6624370771294779,
+    "test_weighted_f1": 0.7763430688096221,
+    "test_balanced_accuracy": 0.6090371250461696,
+    "train_samples": 26040,
+    "validation_samples": 3316,
+    "test_samples": 3285
+}
