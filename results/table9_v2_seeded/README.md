@@ -45,7 +45,7 @@ Seed-42 PCA metadata records 512 input dimensions, 135 output components, 95.032
 | 123 | 117 | 76.8950 | 65.1138 | 60.7188 |
 | 2024 | 143 | 77.4125 | 66.6926 | 61.5017 |
 
-Recalculated from the saved per-seed JSON values (mean ± sample SD): accuracy **77.48 ± 0.63%**, Macro-F1 **66.02 ± 0.81%**, balanced accuracy **61.04 ± 0.41%**. The manuscript currently reports Macro-F1 as **66.01 ± 0.81%**. The 0.01 percentage-point difference may reflect use of unrounded source values; the archived rounded values alone do not establish that.
+Recalculated directly from the full-precision per-seed JSON values (mean ± sample SD, n−1): accuracy **77.48351091 ± 0.62707314%**, Macro-F1 **66.01669103 ± 0.81352330%**, and balanced accuracy **61.04137714 ± 0.40921074%**. At two decimal places these become **77.48 ± 0.63%**, **66.02 ± 0.81%**, and **61.04 ± 0.41%**. The locked manuscript version dated 10 December 2026 reports Macro-F1 as **66.01 ± 0.81%** in its abstract, Introduction, Table 9, and Table 10. That value is not the conventional two-decimal rounding of the mean computed from the archived full-precision JSON values; the recommended correction is **66.02 ± 0.81%** in all four locations. This is a numerical consistency correction only; no experimental result or per-seed value changes.
 
 ## Dataset and privacy
 
