@@ -12,7 +12,7 @@ The repository's experimental source code is maintained in the `src/` directory.
 
 The following software-level checks have been completed:
 
-- Python syntax compilation for all 22 source files.
+- Python syntax compilation for all 23 source files.
 - Path regression testing and PCA-141 audit-helper unit tests, with all 6 tests passing in GitHub Actions.
 - GitHub Actions dependency installation, source compilation, and test execution completed successfully.
 - Repository and dataset path configuration corrections.
@@ -140,4 +140,4 @@ The SVM script is designed to save `validation_results.csv`, `best_validation_co
 
 ### A0 audit utility
 
-Added `src/audit_a0_evidence.py` to check the original A0 raw-fusion PCA/SVM output folder without retraining. It validates PCA metadata and split tensor dimensions, validation-grid selection, test predictions and class-name alignment, recomputed test metrics, and confusion-matrix consistency. Run it using the command in `docs/REPRODUCIBILITY_WORKFLOW.md`. The script has not yet been run against the original local A0 output folder because those artifacts are not in this repository.
+Added `src/audit_a0_evidence.py` to check the original A0 raw-fusion PCA/SVM output folder without retraining. It validates PCA metadata and split tensor dimensions, validation-grid selection, test predictions and class-name alignment, recomputed test metrics, and confusion-matrix consistency. Run it using the command in `docs/REPRODUCIBILITY_WORKFLOW.md`. The user ran the audit against the original local A0 output folder and it passed. It confirmed the 8192-to-686 PCA metadata, 0.95001978 explained variance, expected split tensor dimensions, validation-grid selection, 3,285 test predictions, recomputed test metrics (accuracy 0.778995, Macro-F1 0.670845, balanced accuracy 0.607332), and exact confusion-matrix agreement. This is an artifact-consistency audit of existing local outputs, not fresh training or independent reproduction from raw images. The raw artifacts remain outside this repository.
