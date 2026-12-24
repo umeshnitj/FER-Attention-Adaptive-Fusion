@@ -133,7 +133,7 @@ The source-code package has undergone Python syntax compilation and path regress
 
 | Verification item | Current status |
 |---|---|
-| Python syntax compilation | Passed for all 22 source files |
+| Python syntax compilation | Passed for all 23 source files |
 | Path regression tests | Passed — 3/3 tests
 | GitHub Actions lightweight CI | Passed — latest run checks source compilation and path regression tests |
 | Repository/data-path corrections | Applied |
